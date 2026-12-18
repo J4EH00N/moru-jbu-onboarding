@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 911 256" width="911" height="256" role="img">
+  <title>모루 (moru)</title>
+  <path fill="#ffffff" d="M91 14C44 14 10 52 10 100Q10 135 35 158L18 197Q15 204 22 199L109 127C161 84 156 14 91 14Z"/>
+  <path fill="#ffffff" transform="rotate(180 128 128)" d="M91 14C44 14 10 52 10 100Q10 135 35 158L18 197Q15 204 22 199L109 127C161 84 156 14 91 14Z"/>
+  <g transform="translate(288 -4)">
+    <path fill="#ffffff" fill-rule="evenodd" d="M0 80A15 15 0 0 1 30 80C47 58 85 57 104 87C128 48 210 55 210 121V184A15 15 0 0 1 180 184V122C180 81 120 81 120 123V184A15 15 0 0 1 90 184V122C90 81 30 81 30 123V184A15 15 0 0 1 0 184Z"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M230 132a68 68 0 1 1 136 0a68 68 0 1 1 -136 0ZM258 132a40 40 0 1 1 80 0a40 40 0 1 1 -80 0Z"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M385 80A15 15 0 0 1 415 80V86C423 72 440 64 457 64C478 64 478 94 457 94Q415 94 415 138V184A15 15 0 0 1 385 184Z"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M486 80A15 15 0 0 1 516 80V139C516 182 581 183 581 139V80A15 15 0 0 1 611 80V184A15 15 0 0 1 581 184V181C556 216 486 203 486 143Z"/>
+  </g>
+</svg>

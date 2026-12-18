@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061952">
+  <title>모루 | 중부대학교 고양창의캠퍼스 공지 챗봇</title>
+  <meta name="description" content="모루에게 중부대학교 고양창의캠퍼스 공지를 물어보세요. 신청 기간과 방법, 공지 원문과 담당 부서 전화번호를 알려드려요.">
+  <link rel="icon" type="image/svg+xml" href="/src/moru/moru-small.svg">
+  <link rel="apple-touch-icon" href="/src/moru/apple-touch-icon.png">
+  <link rel="stylesheet" href="/src/intro.css">
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></symbol>
+    <symbol id="files" viewBox="0 0 24 24"><rect x="7" y="2" width="14" height="17" rx="2"/><path d="M3 6v13q0 3 3 3h11M11 7h6m-6 4h4"/></symbol>
+    <symbol id="office" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 16a3.6 3.6 0 0 1 7 0M15 10h4m-4 4h3"/></symbol>
+    <symbol id="ask" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 0-17 3l-1 5 5-1a9 9 0 0 0 13-7ZM8 12h8M8 8h5"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+    <defs>
+      <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
+        <stop stop-color="#103ab3"/><stop offset=".45" stop-color="#3979ff"/><stop offset="1" stop-color="#c4deff"/>
+      </linearGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2=".2" y2="1">
+        <stop stop-color="#fff"/><stop offset="1" stop-color="#e2eaff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header>
+    <a class="brand" href="#top" aria-label="모루 처음으로">
+      <img src="/src/moru/moru-horizontal-white.svg" width="911" height="256" alt="">
+      <img src="/src/moru/moru-horizontal.svg" width="911" height="256" alt="">
+    </a>
+    <nav id="navigation" aria-label="페이지 메뉴">
+      <div class="nav-group">
+        <button aria-expanded="false" aria-controls="feature-menu">주요 기능 <svg><use href="#down"/></svg></button>
+        <div class="mega" id="feature-menu" hidden>
+          <div class="mega-links">
+            <a href="#features" data-feature="0"><svg><use href="#calendar"/></svg><strong>신청 기간과 방법</strong><span>공지에 적힌 일정과 신청 방법을 먼저 확인하세요.</span></a>
+            <a href="#features" data-feature="1"><svg><use href="#files"/></svg><strong>관련 공지</strong><span>질문과 관련 있는 학교 공지를 최대 3건까지 찾아요.</span></a>
+            <a href="#features" data-feature="2"><svg><use href="#office"/></svg><strong>담당 부서 연락처</strong><span>고양창의캠퍼스 담당 부서와 전화번호를 확인하세요.</span></a>
+            <a href="http://127.0.0.1:4192/" data-chat><svg><use href="#ask"/></svg><strong>챗봇에 질문하기</strong><span>‘기숙사’처럼 한 단어로 시작해 보세요.</span></a>
+          </div>
+          <div class="menu-art glass-block" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button aria-expanded="false" aria-controls="example-menu">사용 예시 <svg><use href="#down"/></svg></button>
+        <div class="mega" id="example-menu" hidden>
+          <div class="mega-links">
+            <a href="#demo" data-step="0"><svg><use href="#calendar"/></svg><strong>기숙사 입사 신청</strong><span>신입생, 재학생, 복학생의 신청 시작일을 비교해 보세요.</span></a>
+            <a href="#demo" data-step="1"><svg><use href="#files"/></svg><strong>모집 공지 원문</strong><span>학생생활관 모집과 방학 중 잔류 공지를 열어 보세요.</span></a>
+            <a href="#demo" data-step="2"><svg><use href="#office"/></svg><strong>학생생활관 행정실</strong><span>전화번호를 복사하거나 휴대폰으로 바로 전화하세요.</span></a>
+          </div>
+          <div class="menu-art horizon" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button aria-expanded="false" aria-controls="help-menu">자주 묻는 질문 <svg><use href="#down"/></svg></button>
+        <div class="mega" id="help-menu" hidden>
+          <div class="mega-links">
+            <a href="#faq-search"><svg><use href="#search-icon"/></svg><strong>검색 범위</strong><span>챗봇은 어떤 게시판에서 공지를 찾나요?</span></a>
+            <a href="#faq-send"><svg><use href="#send"/></svg><strong>문의 접수</strong><span>챗봇에 입력한 질문이 담당 부서로 전달되나요?</span></a>
+            <a href="#faq-date"><svg><use href="#calendar"/></svg><strong>신청 기간 확인</strong><span>답변에 날짜가 없으면 어디를 확인해야 하나요?</span></a>
+          </div>
+          <div class="menu-art pearl" aria-hidden="true"></div>
+        </div>
+      </div>
+    </nav>
+    <a class="launch" data-chat href="http://127.0.0.1:4192/">챗봇 열기</a>
+    <button class="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation"><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="aurora" aria-hidden="true"></div>
+      <canvas class="trail" aria-hidden="true"></canvas>
+      <div class="intro">
+        <span class="service">중부대 공지 챗봇</span>
+        <h1 id="title">모를 땐, 모루.</h1>
+        <p>‘기숙사’만 입력해도 신청 기간과 담당 부서 전화번호를 알려드려요.</p>
+        <a class="action" data-chat href="http://127.0.0.1:4192/">직접 질문하기</a>
+      </div>
+      <button class="preview" aria-label="기숙사 질문에 대한 챗봇 답변 확대" aria-haspopup="dialog">
+        <img src="/src/chat-preview.png" width="1824" height="1400" fetchpriority="high" alt="기숙사를 입력하면 나오는 2027년도 1학기 학생생활관 신청 기간과 모집 공지 예시">
+      </button>
+    </section>
+
+    <section id="features" class="light">
+      <div class="dissolve" aria-hidden="true"><canvas></canvas></div>
+      <div class="wrap">
+        <h2>질문 하나로<br>답변과 근거를 한곳에서</h2>
+        <div class="cards">
+          <a href="#demo" class="card" data-active data-step="0">
+            <svg class="illustration" viewBox="0 0 300 210" aria-hidden="true">
+              <g class="guide">
+                <path d="M150 18 231 64v88l-81 45-81-45V64zM69 64l162 88M231 64 69 152M150 18v179"/>
+                <path d="M150 43 205 74v64l-55 31-55-31V74z"/>
+                <circle cx="69" cy="152" r="12"/><circle cx="69" cy="152" r="19" stroke-dasharray="2 4"/>
+              </g>
+              <g class="nodes"><circle cx="150" cy="18" r="2.5"/><circle cx="69" cy="152" r="3"/>
+                <circle cx="69" cy="64" r="2.5"/><circle cx="231" cy="64" r="2.5"/>
+                <circle cx="150" cy="197" r="2.5"/><circle cx="231" cy="152" r="2.5"/>
+              </g>
+              <g class="floors">
+                <path fill="url(#ice)" d="m150 96 53 29-53 30-53-30Z"/>
+                <path fill="#b4caff" d="m150 78 53 29-53 30-53-30Z"/>
+                <g class="lift">
+                  <path fill="url(#glass)" d="m150 59 53 29-53 30-53-30Z"/>
+                  <path d="m113 80 53 29m-32-41 53 29m-65 5 52-29m-32 40 52-29" stroke="#fff" opacity=".42"/>
+                  <circle cx="150" cy="88" r="5" fill="#00237e"/>
+                </g>
+              </g>
+            </svg>
+            <strong>신청 기간과 방법</strong>
+            <span>공지에서 찾은 신청 기간과 방법을 답변 첫머리에 보여줘요.</span>
+          </a>
+          <a href="#demo" class="card" data-step="1">
+            <svg class="illustration" viewBox="0 0 300 210" aria-hidden="true">
+              <g class="guide">
+                <circle cx="150" cy="105" r="92" stroke-dasharray="2 3"/>
+                <circle cx="150" cy="105" r="74"/><circle cx="150" cy="105" r="55"/>
+                <ellipse cx="150" cy="105" rx="89" ry="39" transform="rotate(-34 150 105)"/>
+                <ellipse cx="150" cy="105" rx="89" ry="39" transform="rotate(34 150 105)"/>
+              </g>
+              <g class="orbit nodes">
+                <path d="M76 105a74 74 0 0 1 74-74" stroke="#3c6ae3" fill="none"/>
+                <circle cx="76" cy="105" r="3"/><circle cx="150" cy="31" r="3"/>
+                <circle cx="224" cy="105" r="3"/><circle cx="150" cy="179" r="3"/>
+                <circle cx="200" cy="50" r="8" fill="#c7dcff"/><circle cx="200" cy="50" r="3"/>
+              </g>
+              <path fill="url(#glass)" d="M127 78h46q12 0 12 12v24q0 12-12 12h-27l-17 12v-12q-14 0-14-12V90q0-12 12-12Z"/>
+              <path stroke="white" stroke-linecap="round" stroke-width="5" stroke-dasharray=".1 11" d="M139 102h24"/>
+            </svg>
+            <strong>관련 공지</strong>
+            <span>질문과 관련 있는 공지를 최대 3건까지 찾아요. 제목을 누르면 학교 홈페이지에서 원문을 볼 수 있어요.</span>
+          </a>
+          <a href="#demo" class="card" data-step="2">
+            <svg class="illustration" viewBox="0 0 300 210" aria-hidden="true">
+              <g class="guide">
+                <circle cx="150" cy="105" r="90" stroke-dasharray="2 4"/>
+                <circle cx="150" cy="105" r="69"/><circle cx="150" cy="105" r="48"/>
+                <path d="M25 105h250M150 15v180M65 68h170M65 142h170"/>
+                <rect x="48" y="129" width="26" height="26" rx="6"/><rect x="226" y="55" width="26" height="26" rx="6"/>
+              </g>
+              <g transform="translate(117 44) scale(2.7)">
+                <path fill="url(#glass)" d="M6 2H3a2 2 0 0 0-2 2C2 14 10 22 20 23a2 2 0 0 0 2-2v-3c0-1-1-2-2-2l-4-1-2 2a17 17 0 0 1-7-7l2-2-1-4q0-2-2-2Z"/>
+                <path stroke="#4274df" stroke-width=".65" d="M14 2a9 9 0 0 1 9 9m-9-5a5 5 0 0 1 5 5"/>
+              </g>
+              <path class="route" d="M25 105h55c34 0 25 37 60 37h32c35 0 22-37 52-37h51" fill="none" stroke="#2c58cd" stroke-width="1.5"/>
+              <g class="nodes"><circle cx="25" cy="105" r="3"/><circle cx="275" cy="105" r="3"/>
+                <circle cx="150" cy="142" r="10" fill="#427fff" opacity=".3"/><circle cx="150" cy="142" r="4"/>
+              </g>
+            </svg>
+            <strong>담당 부서 연락처</strong>
+            <span>고양창의캠퍼스 담당 부서의 전화번호를 복사하거나 휴대폰에서 바로 전화를 걸 수 있어요.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="light" aria-labelledby="story-title">
+      <div class="stage wrap">
+        <h2 id="story-title">‘기숙사’라고 물어봤어요</h2>
+        <div class="story">
+          <div class="steps" aria-label="기숙사 질문 예시">
+            <button aria-pressed="true" aria-controls="answer">
+              <strong><i>1</i>저는 언제부터 신청할 수 있나요?</strong>
+              <span>신입생과 재학생, 복학생의 신청 시작일이 달라요. 내게 맞는 날짜를 확인하세요.</span>
+            </button>
+            <button aria-pressed="false" aria-controls="notices">
+              <strong><i>2</i>모집 공지 원문도 볼 수 있나요?</strong>
+              <span>답변 아래에 관련 공지가 나와요. 제목을 눌러 선발 기준과 제출 서류를 확인하세요.</span>
+            </button>
+            <button aria-pressed="false" aria-controls="contact">
+              <strong><i>3</i>더 궁금한 건 어디에 물어보나요?</strong>
+              <span>공지에 적힌 번호와 담당 부서를 함께 보여줘요. 기숙사 문의는 학생생활관 행정실로 연결돼요.</span>
+            </button>
+          </div>
+          <div class="scene">
+            <article id="answer">
+              <div class="sample">
+                <small>2027년도 1학기 · 학생생활관 신청 예시</small>
+                <h3>신청 시작일</h3>
+                <p>마감은 2027년 2월 4일 오후 5시 전이에요.</p>
+                <div>신입생(수시) · 재학생 <b>2026.11.30</b></div>
+                <div>신입생(정시) <b>2027.01.04</b></div>
+                <div>복학생 <b>2027.01.18</b></div>
+              </div>
+              <button data-next>관련 공지 보기 <svg><use href="#arrow"/></svg></button>
+            </article>
+            <article id="notices" hidden>
+              <div class="sample">
+                <small>고양창의캠퍼스 · 검색 예시</small>
+                <h3>관련 공지 3건</h3>
+                <p>제목을 누르면 원문이 열려요.</p>
+                <div><a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023&amp;act=view&amp;list_no=359824" target="_blank" rel="noopener noreferrer">2027년도 1학기 학생생활관 관생모집 ↗</a></div>
+                <div><a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023&amp;act=view&amp;list_no=359069" target="_blank" rel="noopener noreferrer">동계방학 중 잔류신청 안내 ↗</a></div>
+                <div><a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023&amp;act=view&amp;list_no=358359" target="_blank" rel="noopener noreferrer">2027년도 1학기 간부관생 모집 ↗</a></div>
+              </div>
+              <button data-next>문의처 보기 <svg><use href="#arrow"/></svg></button>
+            </article>
+            <article id="contact" hidden>
+              <div class="sample">
+                <small>고양창의캠퍼스 · 기숙사 문의</small>
+                <h3>학생생활관 행정실</h3>
+                <p>입사 신청과 생활관 규정을 문의할 수 있어요.</p>
+                <div><a href="tel:031-8075-1273">031-8075-1273</a></div>
+                <button id="copy" aria-live="polite">번호 복사</button>
+              </div>
+              <a class="ask" data-chat href="http://127.0.0.1:4192/">챗봇에 질문하기 <svg><use href="#arrow"/></svg></a>
+            </article>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>자주 묻는 질문</h2>
+        <div>
+          <details id="faq-search"><summary>어떤 공지를 검색하나요?</summary><p>중부대학교 고양창의캠퍼스의 학사, 장학, 비교과, 일반공지에서 관련 글을 찾아요. ‘국가근로장학금 신청’처럼 궁금한 내용을 입력해 보세요.</p></details>
+          <details id="faq-send"><summary>문의처 찾기에서 학교에 질문을 보내나요?</summary><p>관련 공지와 담당 부서 전화번호를 안내해요. 문의를 접수하려면 해당 부서에 직접 연락해 주세요.</p></details>
+          <details id="faq-date"><summary>신청 기간이 답변에 없으면 어떻게 하나요?</summary><p>공지 제목을 눌러 원문과 첨부파일을 확인하세요. 날짜가 첨부파일에만 있으면 답변에 표시되지 않을 수 있어요.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="outro">
+      <div class="foot-width">
+        <h2>학교생활에 관해<br>무엇이 궁금하세요?</h2>
+        <a class="launch" data-chat href="http://127.0.0.1:4192/">챗봇 열기</a>
+      </div>
+    </section>
+  </main>
+  <footer id="footer">
+    <div class="foot-width foot-main">
+      <div class="identity">
+        <a class="brand" href="#top" aria-label="모루 처음으로">
+          <img src="/src/moru/moru-horizontal-white.svg" width="911" height="256" alt="">
+        </a>
+        <p>학교 공지와 담당 부서 연락처를<br>찾아주는 챗봇</p>
+        <span>중부대학교 고양창의캠퍼스</span>
+        <div class="shortcuts">
+          <a href="http://127.0.0.1:4192/" data-chat aria-label="챗봇 열기" title="챗봇 열기">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9l-6 3v-4a4 4 0 0 1-1-3V6a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg>
+          </a>
+          <a href="https://www.joongbu.ac.kr/index.es?sid=a1" aria-label="중부대학교 홈페이지" title="중부대학교 홈페이지">
+            <svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg>
+          </a>
+          <a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023" aria-label="일반공지" title="일반공지">
+            <svg viewBox="0 0 24 24"><path d="M2 10v5h5l13 5V4L7 9H3a1 1 0 0 0-1 1ZM7 9v6m-3 0 2 6h4l-2-5m14-6v4"/></svg>
+          </a>
+          <a href="https://www.joongbu.ac.kr/menu.es?mid=a10108020100" aria-label="교내 연락처" title="교내 연락처">
+            <svg viewBox="0 0 24 24"><path d="M7.5 2H4a2 2 0 0 0-2 2c.7 9.6 8.4 17.3 18 18a2 2 0 0 0 2-2v-3.5l-5.8-2-2.5 2.3a18 18 0 0 1-6.5-6.5l2.3-2.5Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-links" role="navigation" aria-label="푸터">
+        <div>
+          <h3>서비스</h3>
+          <a href="#top">모루 소개</a>
+          <a href="#features">주요 기능</a>
+          <a href="#demo">사용 예시</a>
+          <a href="http://127.0.0.1:4192/" data-chat>챗봇 열기</a>
+        </div>
+        <div>
+          <h3>기숙사 질문 예시</h3>
+          <a href="#demo" data-step="0">신청 기간</a>
+          <a href="#demo" data-step="1">관련 공지</a>
+          <a href="#demo" data-step="2">담당 부서</a>
+        </div>
+        <div>
+          <h3>학교 공지</h3>
+          <a href="https://www.joongbu.ac.kr/board.es?mid=a10301000000&amp;bid=0007">학사공지</a>
+          <a href="https://www.joongbu.ac.kr/board.es?mid=a10302000000&amp;bid=0008">장학공지</a>
+          <a href="https://www.joongbu.ac.kr/board.es?mid=a10303000000&amp;bid=0009">비교과공지</a>
+          <a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023">일반공지</a>
+        </div>
+        <div>
+          <h3>이용 안내</h3>
+          <a href="#faq">자주 묻는 질문</a>
+          <a href="https://www.joongbu.ac.kr/menu.es?mid=a10108020100">교내 연락처</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-mark" aria-hidden="true">
+      <div class="foot-width">
+        <img class="wordmark" src="/src/moru/moru-horizontal-white.svg" width="911" height="256" alt="">
+      </div>
+    </div>
+    <div class="foot-width foot-base">
+      <a href="https://www.joongbu.ac.kr/index.es?sid=a1">학교 홈페이지</a>
+      <a href="#top">맨 위로 ↑</a>
+      <span>2026 멋쟁이사자처럼 중부대학교 교내해커톤 · 철야톤</span>
+    </div>
+  </footer>
+  <dialog id="zoom" aria-label="기숙사 질문에 대한 챗봇 답변">
+    <form method="dialog"><button aria-label="닫기"><svg><use href="#close"/></svg></button></form>
+    <picture>
+      <source media="(max-width: 650px) and (orientation: portrait)" srcset="/src/chat-preview-mobile.png">
+      <img src="/src/chat-preview.png" alt="기숙사를 입력하면 나오는 2027년도 1학기 학생생활관 신청 기간과 모집 공지 예시">
+    </picture>
+    <a class="ask" data-chat href="http://127.0.0.1:4192/">챗봇 열기 <svg><use href="#arrow"/></svg></a>
+  </dialog>
+  <script type="module" src="/src/intro.js"></script>
+</body>
+</html>

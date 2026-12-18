@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 911 256" width="911" height="256" role="img">
+  <title>모루 (moru)</title>
+  <defs>
+    <linearGradient id="ask" gradientUnits="userSpaceOnUse" x1="27" y1="28" x2="99" y2="151">
+      <stop stop-color="#5149ff"/><stop offset="1" stop-color="#2624cc"/>
+    </linearGradient>
+    <linearGradient id="reply" gradientUnits="userSpaceOnUse" x1="209" y1="82" x2="160" y2="227">
+      <stop stop-color="#10d6dc"/><stop offset="1" stop-color="#166cff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ask)" d="M91 13C43 13 9 51 9 100Q9 135 34 158L16 199Q13 206 20 201L110 128C163 85 157 13 91 13Z"/>
+  <path fill="url(#reply)" transform="rotate(180 128 128)" d="M91 13C43 13 9 51 9 100Q9 135 34 158L16 199Q13 206 20 201L110 128C163 85 157 13 91 13Z"/>
+  <g transform="translate(288 -4)">
+    <path fill="#191943" fill-rule="evenodd" d="M0 80A15 15 0 0 1 30 80C47 58 85 57 104 87C128 48 210 55 210 121V184A15 15 0 0 1 180 184V122C180 81 120 81 120 123V184A15 15 0 0 1 90 184V122C90 81 30 81 30 123V184A15 15 0 0 1 0 184Z"/>
+    <path fill="#191943" fill-rule="evenodd" d="M230 132a68 68 0 1 1 136 0a68 68 0 1 1 -136 0ZM259 132a39 39 0 1 1 78 0a39 39 0 1 1 -78 0Z"/>
+    <path fill="#191943" fill-rule="evenodd" d="M385 80A15 15 0 0 1 415 80V86C423 72 440 64 457 64C478 64 478 94 457 94Q415 94 415 138V184A15 15 0 0 1 385 184Z"/>
+    <path fill="#191943" fill-rule="evenodd" d="M486 80A15 15 0 0 1 516 80V139C516 182 581 183 581 139V80A15 15 0 0 1 611 80V184A15 15 0 0 1 581 184V181C556 216 486 203 486 143Z"/>
+  </g>
+</svg>
