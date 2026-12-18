@@ -36,15 +36,43 @@ test('모루 로고가 배경에 따라 바뀌고 처음 화면으로 연결된�
   await expect(page.locator('h1')).toBeInViewport()
 })
 
-test('챗봇 화면 확대, 챗봇 링크와 상단 메뉴', async ({page, isMobile}) => {
+test('점 배경과 상단 메뉴를 유지한 채 챗봇 화면을 확대하고 접는다', async ({page, isMobile}) => {
   const preview = page.locator('.preview')
+  const zoom = page.locator('#zoom')
   await expect(preview.locator('img')).toHaveJSProperty('complete', true)
   expect(await preview.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  await preview.click({position: {x: 60, y: 60}})
-  await expect(page.locator('#zoom')).toBeVisible()
+  await preview.focus()
+  await page.keyboard.press('Enter')
+  await expect(zoom).toBeVisible()
+  await expect(zoom.locator('a,button')).toHaveCount(0)
+  await expect(page.locator('.intro')).toBeHidden()
+  await expect(page.locator('header .launch')).toBeInViewport()
+  await expect(zoom).toBeInViewport({ratio: .99})
+  const frame = await zoom.boundingBox()
+  const header = await page.locator('header').boundingBox()
+  expect(frame!.y).toBeGreaterThan(header!.y + header!.height)
+  expect(frame!.width / page.viewportSize()!.width).toBeCloseTo(isMobile ? .94 : .67, 1)
   await page.keyboard.press('Escape')
+  await expect(zoom).toBeHidden()
+  await expect(preview).toBeFocused()
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+
+  await page.evaluate(() => window.scrollTo({top: 100, behavior: 'instant'}))
+  await preview.click({position: {x: 60, y: 60}})
+  await expect(zoom).toBeInViewport({ratio: .99})
+  await expect(page.locator('.aurora')).toBeInViewport({ratio: .99})
+  await zoom.locator('img').click()
+  await expect(zoom).toBeVisible()
+  if (isMobile) await page.touchscreen.tap(5, 160)
+  else await page.mouse.click(5, 160)
+  await expect(zoom).toBeHidden()
+  await expect(preview).toHaveCSS('opacity', '1')
+  expect(await page.evaluate(() => window.scrollY)).toBe(100)
+})
+
+test('챗봇 링크와 상단 메뉴', async ({page, isMobile}) => {
   const links = page.locator('[data-chat]')
-  await expect(links).toHaveCount(8)
+  await expect(links).toHaveCount(7)
   const chatbot = await links.first().getAttribute('href')
   expect(chatbot).toBeTruthy()
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', chatbot!)
@@ -151,9 +179,18 @@ test('사용 예시는 스크롤 방향을 따른다', async ({page}) => {
   await expect(page.locator('.intro')).toHaveCSS('opacity', '1')
 })
 
-test('동작 줄이기 또는 낮은 화면에서는 고정 없이 예시를 고른다', async ({page}) => {
+test('동작 줄이기 또는 낮은 화면에서는 고정 없이 예시를 고른다', async ({page, isMobile}) => {
   await page.emulateMedia({reducedMotion: 'reduce'})
   await expect(page.locator('.hero')).toHaveCSS('position', 'relative')
+  await page.locator('.preview').click({position: {x: 60, y: 60}})
+  await expect(page.locator('#zoom')).toBeVisible()
+  if (isMobile) await page.keyboard.press('Escape')
+  else {
+    await page.locator('[aria-controls="feature-menu"]').hover()
+    await expect(page.locator('#feature-menu')).toBeVisible()
+    await page.keyboard.press('Escape')
+  }
+  await expect(page.locator('#zoom')).toBeHidden()
   await expect(page.locator('.stage')).toHaveCSS('position', 'relative')
   await page.locator('[aria-controls="notices"]').click()
   await expect(page.locator('#notices')).toBeVisible()

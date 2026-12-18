@@ -1,5 +1,6 @@
 ﻿const $ = selector => document.querySelector(selector)
 const hero = $('.hero')
+const zoom = $('#zoom')
 const header = $('header')
 const demo = $('#demo')
 const stage = $('.stage')
@@ -16,6 +17,7 @@ let closeTimer
 
 function displayPanel(trigger) {
   clearTimeout(closeTimer)
+  if (trigger && zoom.matches(':popover-open')) zoom.hidePopover()
   currentTrigger = trigger
   for (const item of triggers) {
     item.setAttribute('aria-expanded', String(item === trigger))
@@ -73,14 +75,10 @@ document.addEventListener('keydown', event => {
 document.querySelectorAll('[data-chat]').forEach(link => {
   if (import.meta.env.VITE_CHAT_URL) link.href = import.meta.env.VITE_CHAT_URL
 })
-$('.preview').onclick = () => $('#zoom').showModal()
-$('#zoom').addEventListener('click', event => {
-  const dialog = event.currentTarget
-  if (event.target.closest('a')) dialog.close()
-  if (event.target !== dialog) return
-  const rect = dialog.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
+
+// Give narrow touch gutters a click target so taps don't snap to the preview.
+hero.addEventListener('click', event => {
+  if (event.target === hero && zoom.matches(':popover-open')) zoom.hidePopover()
 })
 
 const cards = [...document.querySelectorAll('.card')]

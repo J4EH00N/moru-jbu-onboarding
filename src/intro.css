@@ -162,6 +162,8 @@ header.compact, header.open {
 }
 .hero {
   position: sticky;
+  /* Focusing the partly visible preview must not scroll the artwork. */
+  overflow: clip;
   top: 0;
   height: max(600px, 100svh);
   --copy-opacity: 1;
@@ -169,13 +171,14 @@ header.compact, header.open {
 }
 .aurora {
   --field:
-    radial-gradient(ellipse 40% 15% at 67% 49%, #020721 5%, #030f34cb 30%, transparent 68%),
-    radial-gradient(ellipse 41% 13% at 90% 36%, #338edd5e, transparent 80%),
-    radial-gradient(ellipse 26% 26% at 100% 56%, #ea8027 1%, #d4733999 33%, transparent 72%),
-    radial-gradient(ellipse 37% 29% at 87% 66%, #f6a0be 0%, #ad6abb 28%, transparent 74%),
-    radial-gradient(ellipse 51% 37% at 52% 85%, #894de1, transparent 80%),
-    radial-gradient(ellipse 70% 45% at 12% 106%, #28a4bb 0%, transparent 76%),
-    linear-gradient(166deg, #04195e 4%, #05195b 16%, #0e3b99 34%, #1358ad 41%, #2178aa 44%, #103592 49%, #182f94 58%, #355dad 78%, #2677a7);
+    radial-gradient(ellipse 19% 23% at 96% 54%, #dd620b 2%, #b44612cc 31%, transparent 67%),
+    radial-gradient(ellipse 22% 18% at 94% 71%, #df95af, #c1648bb0 42%, transparent 82%),
+    radial-gradient(ellipse 28% 20% at 89% 46%, #0a1027 4%, #10112caa 30%, transparent 75%),
+    radial-gradient(ellipse 30% 32% at 104% 95%, #29a7be, #267db7 43%, transparent 76%),
+    radial-gradient(ellipse 40% 31% at 94% 23%, #2764a5, transparent 74%),
+    radial-gradient(ellipse 35% 33% at 3% 69%, #09859e 2%, #155aa3 39%, transparent 77%),
+    radial-gradient(ellipse 45% 19% at 55% 58%, #04051e, transparent 76%),
+    linear-gradient(166deg, #04195e 4%, #05195b 22%, #11378b 38%, #196ba7 49%, #103592 60%, #335aaa 82%, #23749f);
   position: absolute;
   inset: 0;
   background: var(--field);
@@ -191,8 +194,8 @@ header.compact, header.open {
 }
 .aurora::after {
   background: var(--field);
-  filter: saturate(1.65) brightness(1.6);
-  mask: radial-gradient(circle, black 1.35px, #0009 1.85px, transparent 2.4px) 0 0 / 7px 7px;
+  filter: saturate(1.7) brightness(1.85);
+  mask: radial-gradient(circle, black 1.4px, #000a 1.75px, transparent 2.2px) 0 0 / 7px 7px;
 }
 @keyframes drift {
   to { transform: translate(-3%, 2%) skewY(-10deg) scale(1.07) }
@@ -209,30 +212,38 @@ header.compact, header.open {
     radial-gradient(circle at 92% 9%, #fff 1px, transparent 2.2px),
     radial-gradient(circle at 76% 52%, #fff 1px, #98bcff70 2px, transparent 8px),
     radial-gradient(circle at 27% 44%, #fff 1px, #98bcff60 2px, transparent 7px),
-    linear-gradient(168deg, #041a67e6 0%, #06185ca6 19%, transparent 43%);
+    linear-gradient(168deg, #03144355 0%, #06185c44 19%, transparent 43%);
 }
 .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
-.intro { position: absolute; top: 21.6%; width: 100%; padding: 0 16px; opacity: var(--copy-opacity); transform: translateY(var(--shift)) }
+.intro { position: absolute; top: 21.6%; width: 100%; padding: 0 16px; opacity: var(--copy-opacity); transform: translateY(var(--shift)); transition: visibility .3s, filter .3s }
 .service { position: absolute; bottom: calc(100% + 10px); inset-inline: 0; font-size: clamp(15px, 1.2vw, 20px); font-weight: 500 }
 h1 { font-size: clamp(52px, min(4.5vw, 8.3svh), 84px); font-weight: 530; letter-spacing: -.055em; line-height: 1.12 }
 .intro p { margin: 14px auto 16px; font-size: clamp(17px, 1.27vw, 22px); color: #fff; font-weight: 400; text-shadow: 0 1px 6px #062464; text-wrap: balance }
 .action { background: #072e69; color: white; min-width: 180px; height: 54px; border-radius: 10px }
+.frame {
+  --rim: clamp(7px, .94vw, 19px);
+  padding: var(--rim);
+  border: 1px solid #b7d0ff80;
+  border-radius: clamp(15px, 1.45vw, 30px);
+  background: #ffffff38;
+  backdrop-filter: blur(24px);
+}
 .preview {
   position: absolute;
   top: 57%;
   left: 50%;
+  /* Only the visible part is a focus target, even if the frame extends below the fold. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  max-height: calc(43% - var(--shift));
   width: min(56%, 1120px);
-  padding: clamp(7px, .94vw, 19px);
-  border: 1px solid #b7d0ffe3;
-  border-radius: clamp(15px, 1.75vw, 32px);
-  background: #ffffff38;
-  backdrop-filter: blur(24px);
   transform: translate(-50%, var(--shift));
-  transition: translate .6s var(--ease), box-shadow .6s;
+  transition: translate .6s var(--ease), box-shadow .6s, opacity .18s .22s;
   cursor: zoom-in;
 }
-.preview img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.1vw, 21px) }
-@media (hover: hover) {
+.frame img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.1vw, 21px) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .preview:hover { translate: 0 -6%; box-shadow: 0 25px 80px #040b2859 }
 }
 .dissolve {
@@ -334,9 +345,9 @@ article:not([hidden]) { position: relative; display: flex; align-items: center; 
 .sample button:hover { background: #1854cd }
 .sample a { color: var(--blue); font-weight: 560 }
 .sample a:hover { text-decoration: underline }
-article > :is(a,button),dialog a { display: flex; align-items: center; gap: 10px; font-weight: 520 }
+article > :is(a,button) { display: flex; align-items: center; gap: 10px; font-weight: 520 }
 article > :is(a,button) { background: #071742c9; color: white; padding: 8px 17px; border-radius: 8px; font-size: 15px }
-article :is(a,button):hover svg,dialog a:hover svg { transform: translateX(4px) }
+article :is(a,button):hover svg { transform: translateX(4px) }
 .progress { margin-top: 18px; height: 2px; background: #e3e6ef }
 .progress::after { content: ""; display: block; height: 100%; transform-origin: left; transform: scaleX(var(--progress,0)); background: #1b4dc4 }
 
@@ -411,20 +422,37 @@ footer a:hover { color: white }
   .foot-base span { width: 100% }
 }
 
-/* Native dialogs keep tab focus inside the product preview. */
-html:has(dialog[open]) { overflow: hidden }
-dialog { color: inherit; border: 0; border-radius: 22px }
-dialog[open] { animation: arrive .32s var(--ease) }
-dialog::backdrop { background: #040f2bb0; backdrop-filter: blur(9px) }
-dialog form { display: flex; justify-content: flex-end }
-dialog button { display: grid; place-items: center; height: 36px; width: 36px; border-radius: 50%; background: #f2f5fa }
-#zoom { width: min(94%,108svh); padding: 10px; background: #ffffff38; border: 1px solid #ffffff9c }
-#zoom picture { display: block; overflow: auto; max-height: calc(90svh - 66px); border-radius: 14px }
-#zoom img { display: block; width: 100%; border-radius: 14px }
-#zoom form { position: absolute; bottom: 13px; right: 15px }
-#zoom a { color: white; width: fit-content; margin: 14px auto 4px }
+/* Keep the hero dots and live navigation behind the expanded screenshot. */
+html:has(#zoom:popover-open) { overflow: hidden; scrollbar-gutter: stable }
+body:has(#zoom:popover-open) .hero { position: sticky; z-index: 1; min-height: 100dvh; cursor: zoom-out }
+body:has(#zoom:popover-open) .intro { visibility: hidden; filter: opacity(0) }
+body:has(#zoom:popover-open) .preview { pointer-events: none; opacity: 0; transition-delay: 0s }
+#zoom {
+  --top: max(88px, 15.4dvh);
+  --space: calc(100dvh - var(--top) - 4.6dvh);
+  position: fixed;
+  inset: var(--top) 0 4.6dvh;
+  margin: auto;
+  width: min(88%, max(67.2%, 108dvh), 126dvh, 1440px);
+  max-height: var(--space);
+  outline: none;
+  box-shadow: 0 16px 52px #02164133;
+  transform-origin: top center;
+  transition: transform .48s var(--ease), opacity .24s, display .48s allow-discrete, overlay .48s allow-discrete;
+}
+#zoom img {
+  max-height: calc(var(--space) - 2 * var(--rim) - 2px);
+  object-fit: contain;
+  /* Continue the screenshot's white composer below its off-white chat area. */
+  background: linear-gradient(#fbfbfb 88.29%, white 88.29%);
+}
+#zoom:not(:popover-open) { opacity: 0; transform: translateY(40dvh) scale(.84); pointer-events: none }
+@starting-style {
+  #zoom:popover-open { opacity: 0; transform: translateY(40dvh) scale(.84) }
+}
 @media (max-width: 650px) and (orientation: portrait) {
-  #zoom { max-width: 420px }
+  #zoom { --top: max(78px, 10dvh); width: min(94%, 420px); overscroll-behavior: contain }
+  #zoom img { max-height: none }
 }
 
 @media (max-width: 1160px) {
@@ -477,7 +505,8 @@ dialog button { display: grid; place-items: center; height: 36px; width: 36px; b
   h1 { font-size: clamp(37px, 9vw, 54px) }
   .intro p { max-width: 330px; margin: 12px auto 20px; font-size: 16px; line-height: 1.45 }
   .action { height: 48px; min-width: 156px }
-  .preview { top: 57%; width: min(88%, 80svh); padding: 6px }
+  .preview { width: min(88%, 80svh) }
+  .preview .frame { padding: 6px }
   h2,.stage h2,#faq h2,.outro h2 { font-size: clamp(26px, 6vw, 34px) }
   #features { padding: 80px 0 32px }
   .cards { display: grid; margin-top: 22px }
@@ -521,5 +550,5 @@ dialog button { display: grid; place-items: center; height: 36px; width: 36px; b
   :root { scroll-behavior: auto }
   *,*::before,*::after { animation: none!important; transition: none!important }
   .hero { position: relative }
-  .preview:hover,.launch:hover,.action:hover { translate: none; transform: none }
+  .launch:hover,.action:hover { transform: none }
 }
