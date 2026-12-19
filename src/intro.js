@@ -72,9 +72,23 @@ document.addEventListener('keydown', event => {
 })
 
 // This page and the chatbot can be deployed independently.
-document.querySelectorAll('[data-chat]').forEach(link => {
-  if (import.meta.env.VITE_CHAT_URL) link.href = import.meta.env.VITE_CHAT_URL
-})
+const chatUrl = import.meta.env.VITE_CHAT_URL || (import.meta.env.DEV ? 'http://127.0.0.1:4192/' : '')
+for (const link of document.querySelectorAll('[data-chat]')) {
+  if (chatUrl) {
+    link.href = chatUrl
+    continue
+  }
+  // Until the API is public, take visitors to the interactive example.
+  link.dataset.step = '0'
+  const label = link.classList.contains('ask') ? '예시 다시 보기' : '예시 보기'
+  if (link.hasAttribute('aria-label')) {
+    link.setAttribute('aria-label', label)
+    link.title = label
+  } else {
+    const target = link.querySelector('strong') || link
+    target.firstChild.textContent = label
+  }
+}
 
 // Give narrow touch gutters a click target so taps don't snap to the preview.
 hero.addEventListener('click', event => {

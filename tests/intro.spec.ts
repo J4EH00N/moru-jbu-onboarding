@@ -17,7 +17,7 @@ test('모루 로고가 배경에 따라 바뀌고 처음 화면으로 연결된�
   const white = home.locator('img').first()
   const color = home.locator('img').last()
   await expect(page).toHaveTitle(/모루/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('모를 땐, 모루.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('모를 땐, moru.')
   await expect(white).toHaveCSS('opacity', '1')
   await expect(color).toHaveCSS('opacity', '0')
   for (const img of await page.locator('.brand img, .wordmark').all()) {
@@ -74,7 +74,14 @@ test('챗봇 링크와 상단 메뉴', async ({page, isMobile}) => {
   const links = page.locator('[data-chat]')
   await expect(links).toHaveCount(7)
   const chatbot = await links.first().getAttribute('href')
-  expect(chatbot).toBeTruthy()
+  expect(chatbot).toMatch(/^(#demo|https:\/\/)/)
+  if (chatbot === '#demo') {
+    const launch = page.locator('header .launch[data-chat]')
+    await expect(launch).toHaveText('예시 보기')
+    await launch.click()
+    await expect(page.locator('#answer')).toBeInViewport()
+    await page.goto('/')
+  }
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', chatbot!)
   await expect(page.locator('a[href^="/"]')).toHaveCount(0)
   if (isMobile) await page.locator('.menu').click()
@@ -126,7 +133,7 @@ test('푸터에서 공지와 문의처 예시로 이동하고 처음으로 돌�
   await expect(footer.locator('.wordmark')).toBeInViewport()
   await expect(footer.locator('.foot-links a[href*="board.es"]')).toHaveCount(4)
   for (const [step, id] of ['answer', 'notices', 'contact'].entries()) {
-    await footer.locator(`[data-step="${step}"]`).click()
+    await footer.locator(`[data-step="${step}"]:not([data-chat])`).click()
     await expect(page.locator('#' + id)).toBeInViewport()
   }
   await footer.locator('a[href="#top"]').last().click()
