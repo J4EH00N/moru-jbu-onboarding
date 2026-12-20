@@ -71,24 +71,16 @@ document.addEventListener('keydown', event => {
   }
 })
 
-// This page and the chatbot can be deployed independently.
-const chatUrl = import.meta.env.VITE_CHAT_URL || (import.meta.env.DEV ? 'http://127.0.0.1:4192/' : '')
-for (const link of document.querySelectorAll('[data-chat]')) {
-  if (chatUrl) {
-    link.href = chatUrl
-    continue
-  }
-  // Until the API is public, take visitors to the interactive example.
-  link.dataset.step = '0'
-  const label = link.classList.contains('ask') ? '예시 다시 보기' : '예시 보기'
-  if (link.hasAttribute('aria-label')) {
-    link.setAttribute('aria-label', label)
-    link.title = label
-  } else {
-    const target = link.querySelector('strong') || link
-    target.firstChild.textContent = label
-  }
-}
+const chatUrl = (() => {
+  const configured = import.meta.env.VITE_CHAT_URL?.trim()
+  if (import.meta.env.DEV) return configured || 'http://127.0.0.1:4192/'
+  const fallback = 'https://moru-jbu.azurewebsites.net/'
+  if (!configured || !URL.canParse(configured)) return fallback
+  const url = new URL(configured)
+  const local = /^(?:127\.|0\.0\.0\.0$|\[::1\]$)|(?:^|\.)localhost\.?$/.test(url.hostname)
+  return url.protocol === 'https:' && !local ? url.href : fallback
+})()
+for (const link of document.querySelectorAll('[data-chat]')) link.href = chatUrl
 
 // Give narrow touch gutters a click target so taps don't snap to the preview.
 hero.addEventListener('click', event => {

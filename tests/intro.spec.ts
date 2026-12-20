@@ -80,14 +80,8 @@ test('챗봇 링크와 상단 메뉴', async ({page, isMobile}) => {
   const links = page.locator('[data-chat]')
   await expect(links).toHaveCount(7)
   const chatbot = await links.first().getAttribute('href')
-  expect(chatbot).toMatch(/^(#demo|https:\/\/)/)
-  if (chatbot === '#demo') {
-    const launch = page.locator('header .launch[data-chat]')
-    await expect(launch).toHaveText('예시 보기')
-    await launch.click()
-    await expect(page.locator('#answer')).toBeInViewport()
-    await page.goto('/')
-  }
+  expect(chatbot).toMatch(/^https:\/\//)
+  await expect(page.locator('header .launch[data-chat]')).toHaveText('챗봇 열기')
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', chatbot!)
   await expect(page.locator('a[href^="/"]')).toHaveCount(0)
   if (isMobile) await page.locator('.menu').click()
