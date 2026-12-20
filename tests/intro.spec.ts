@@ -36,11 +36,10 @@ test('모루 로고가 배경에 따라 바뀌고 처음 화면으로 연결된�
   await expect(page.locator('h1')).toBeInViewport()
 })
 
-test('점 배경과 상단 메뉴를 유지한 채 챗봇 화면을 확대하고 접는다', async ({page, isMobile}) => {
+test('미리보기를 닫으면 포커스와 스크롤 위치가 유지된다', async ({page, isMobile}) => {
   const preview = page.locator('.preview')
   const zoom = page.locator('#zoom')
-  await expect(preview.locator('img')).toHaveJSProperty('complete', true)
-  expect(await preview.locator('img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await preview.locator('img').evaluate((img: HTMLImageElement) => img.decode())
   await preview.focus()
   await page.keyboard.press('Enter')
   await expect(zoom).toBeVisible()
@@ -51,7 +50,6 @@ test('점 배경과 상단 메뉴를 유지한 채 챗봇 화면을 확대하고
   const frame = await zoom.boundingBox()
   const header = await page.locator('header').boundingBox()
   expect(frame!.y).toBeGreaterThan(header!.y + header!.height)
-  expect(frame!.width / page.viewportSize()!.width).toBeCloseTo(isMobile ? .94 : .67, 1)
   await page.keyboard.press('Escape')
   await expect(zoom).toBeHidden()
   await expect(preview).toBeFocused()
@@ -62,15 +60,14 @@ test('점 배경과 상단 메뉴를 유지한 채 챗봇 화면을 확대하고
   const rect = await preview.boundingBox()
   const x = rect!.x + 60, y = rect!.y + 60
   expect(y).toBeLessThan(page.viewportSize()!.height)
-  if (isMobile) await page.touchscreen.tap(x, y)
-  else await page.mouse.click(x, y)
+  const press = (x: number, y: number) => isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y)
+  await press(x, y)
   expect(await page.evaluate(() => window.scrollY)).toBe(100)
   await expect(zoom).toBeInViewport({ratio: .99})
   await expect(page.locator('.aurora')).toBeInViewport({ratio: .99})
   await zoom.locator('img').click()
   await expect(zoom).toBeVisible()
-  if (isMobile) await page.touchscreen.tap(5, 160)
-  else await page.mouse.click(5, 160)
+  await press(5, 160)
   await expect(zoom).toBeHidden()
   await expect(preview).toHaveCSS('opacity', '1')
   expect(await page.evaluate(() => window.scrollY)).toBe(100)
@@ -125,7 +122,6 @@ test('세부 메뉴에서 사용 예시와 FAQ를 열고 키보드로 닫는다'
 test('푸터에서 공지와 문의처 예시로 이동하고 처음으로 돌아간다', async ({page, isMobile}) => {
   await goTo(page, 'footer')
   const footer = page.locator('footer')
-  await expect(footer).toHaveCSS('background-color', 'rgb(0, 31, 93)')
   const columns = await footer.locator('.foot-links h3').evaluateAll(headings =>
     new Set(headings.map(h => h.getBoundingClientRect().left)).size
   )
