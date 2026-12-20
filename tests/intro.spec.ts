@@ -58,7 +58,13 @@ test('점 배경과 상단 메뉴를 유지한 채 챗봇 화면을 확대하고
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 
   await page.evaluate(() => window.scrollTo({top: 100, behavior: 'instant'}))
-  await preview.click({position: {x: 60, y: 60}})
+  // locator.click은 일부만 보이는 미리보기를 탭하기 전에 페이지를 스크롤할 수 있다.
+  const rect = await preview.boundingBox()
+  const x = rect!.x + 60, y = rect!.y + 60
+  expect(y).toBeLessThan(page.viewportSize()!.height)
+  if (isMobile) await page.touchscreen.tap(x, y)
+  else await page.mouse.click(x, y)
+  expect(await page.evaluate(() => window.scrollY)).toBe(100)
   await expect(zoom).toBeInViewport({ratio: .99})
   await expect(page.locator('.aurora')).toBeInViewport({ratio: .99})
   await zoom.locator('img').click()
