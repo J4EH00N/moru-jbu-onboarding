@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#061952">
-  <title>모루 | 중부대학교 고양창의캠퍼스 공지 챗봇</title>
-  <meta name="description" content="모루에게 중부대학교 고양창의캠퍼스 공지를 물어보세요. 신청 기간과 방법, 공지 원문과 담당 부서 전화번호를 알려드려요.">
+  <title>모루 | 중부대학교 공지 챗봇</title>
+  <meta name="description" content="모루에게 중부대학교 공지를 물어보세요. 신청 기간과 방법, 공지 원문과 담당 부서 전화번호를 알려드려요.">
   <link rel="icon" type="image/svg+xml" href="/src/moru/moru-small.svg">
   <link rel="apple-touch-icon" href="/src/moru/apple-touch-icon.png">
   <link rel="stylesheet" href="/src/intro.css">
@@ -42,7 +42,7 @@
           <div class="mega-links">
             <a href="#features" data-feature="0"><svg><use href="#calendar"/></svg><strong>신청 기간과 방법</strong><span>공지에 적힌 일정과 신청 방법을 먼저 확인하세요.</span></a>
             <a href="#features" data-feature="1"><svg><use href="#files"/></svg><strong>관련 공지</strong><span>질문과 관련 있는 학교 공지를 최대 3건까지 찾아요.</span></a>
-            <a href="#features" data-feature="2"><svg><use href="#office"/></svg><strong>담당 부서 연락처</strong><span>고양창의캠퍼스 담당 부서와 전화번호를 확인하세요.</span></a>
+            <a href="#features" data-feature="2"><svg><use href="#office"/></svg><strong>담당 부서 연락처</strong><span>어느 부서에 전화하면 되는지 확인하세요.</span></a>
             <a href="#demo" data-chat><svg><use href="#ask"/></svg><strong>챗봇에 질문하기</strong><span>‘기숙사’처럼 한 단어로 시작해 보세요.</span></a>
           </div>
           <div class="menu-art glass-block" aria-hidden="true"></div>
@@ -80,7 +80,7 @@
       <div class="aurora" aria-hidden="true"></div>
       <canvas class="trail" aria-hidden="true"></canvas>
       <div class="intro">
-        <span class="service">중부대 공지 챗봇</span>
+        <span class="service">중부대학교 공지 챗봇</span>
         <h1 id="title">모를 땐, moru.</h1>
         <p>‘기숙사’만 입력해도 신청 기간과 담당 부서 전화번호를 알려드려요.</p>
         <a class="action" data-chat href="#demo">직접 질문하기</a>
@@ -157,7 +157,7 @@
               </g>
             </svg>
             <strong>담당 부서 연락처</strong>
-            <span>고양창의캠퍼스 담당 부서의 전화번호를 복사하거나 휴대폰에서 바로 전화를 걸 수 있어요.</span>
+            <span>담당 부서 전화번호를 복사하거나 휴대폰에서 바로 전화할 수 있어요.</span>
           </a>
         </div>
       </div>
@@ -195,7 +195,7 @@
             </article>
             <article id="notices" hidden>
               <div class="sample">
-                <small>고양창의캠퍼스 · 검색 예시</small>
+                <small>중부대학교 · 검색 예시</small>
                 <h3>관련 공지 3건</h3>
                 <p>제목을 누르면 원문이 열려요.</p>
                 <div><a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023&amp;act=view&amp;list_no=359824" target="_blank" rel="noopener noreferrer">2027년도 1학기 학생생활관 관생모집 ↗</a></div>
@@ -206,9 +206,9 @@
             </article>
             <article id="contact" hidden>
               <div class="sample">
-                <small>고양창의캠퍼스 · 기숙사 문의</small>
+                <small>중부대학교 · 기숙사 문의</small>
                 <h3>학생생활관 행정실</h3>
-                <p>입사 신청과 생활관 규정을 문의할 수 있어요.</p>
+                <p>고양캠퍼스 입사 신청과 생활관 규정을 문의할 수 있어요.</p>
                 <div><a href="tel:031-8075-1273">031-8075-1273</a></div>
                 <button id="copy" aria-live="polite">번호 복사</button>
               </div>
@@ -224,7 +224,7 @@
       <div class="wrap">
         <h2>자주 묻는 질문</h2>
         <div>
-          <details id="faq-search"><summary>어떤 공지를 검색하나요?</summary><p>중부대학교 고양창의캠퍼스의 학사, 장학, 비교과, 일반공지에서 관련 글을 찾아요. ‘국가근로장학금 신청’처럼 궁금한 내용을 입력해 보세요.</p></details>
+          <details id="faq-search"><summary>어떤 공지를 검색하나요?</summary><p>중부대학교 학사·장학·비교과·일반공지에서 두 캠퍼스의 소식을 찾아요. 로그인하면 내 캠퍼스에 맞춰 검색해요. 다른 캠퍼스가 궁금하면 ‘충청 기숙사’처럼 물어보세요.</p></details>
           <details id="faq-send"><summary>문의처 찾기에서 학교에 질문을 보내나요?</summary><p>관련 공지와 담당 부서 전화번호를 안내해요. 문의를 접수하려면 해당 부서에 직접 연락해 주세요.</p></details>
           <details id="faq-date"><summary>신청 기간이 답변에 없으면 어떻게 하나요?</summary><p>공지 제목을 눌러 원문과 첨부파일을 확인하세요. 날짜가 첨부파일에만 있으면 답변에 표시되지 않을 수 있어요.</p></details>
         </div>
@@ -244,7 +244,7 @@
           <img src="/src/moru/moru-horizontal-white.svg" width="911" height="256" alt="">
         </a>
         <p>학교 공지와 담당 부서 연락처를<br>찾아주는 챗봇</p>
-        <span>중부대학교 고양창의캠퍼스</span>
+        <span>중부대학교</span>
         <div class="shortcuts">
           <a href="#demo" data-chat aria-label="챗봇 열기" title="챗봇 열기">
             <svg viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9l-6 3v-4a4 4 0 0 1-1-3V6a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg>
@@ -255,7 +255,7 @@
           <a href="https://www.joongbu.ac.kr/board.es?mid=a10504010000&amp;bid=0023" aria-label="일반공지" title="일반공지">
             <svg viewBox="0 0 24 24"><path d="M2 10v5h5l13 5V4L7 9H3a1 1 0 0 0-1 1ZM7 9v6m-3 0 2 6h4l-2-5m14-6v4"/></svg>
           </a>
-          <a href="https://www.joongbu.ac.kr/menu.es?mid=a10108020100" aria-label="교내 연락처" title="교내 연락처">
+          <a href="#campus-contacts" aria-label="교내 연락처" title="교내 연락처">
             <svg viewBox="0 0 24 24"><path d="M7.5 2H4a2 2 0 0 0-2 2c.7 9.6 8.4 17.3 18 18a2 2 0 0 0 2-2v-3.5l-5.8-2-2.5 2.3a18 18 0 0 1-6.5-6.5l2.3-2.5Z"/></svg>
           </a>
         </div>
@@ -284,7 +284,8 @@
         <div>
           <h3>이용 안내</h3>
           <a href="#faq">자주 묻는 질문</a>
-          <a href="https://www.joongbu.ac.kr/menu.es?mid=a10108020100">교내 연락처</a>
+          <a id="campus-contacts" href="https://www.joongbu.ac.kr/menu.es?mid=a10108020100">고양창의 연락처</a>
+          <a href="https://www.joongbu.ac.kr/menu.es?mid=a10108010100">충청국제 연락처</a>
         </div>
       </div>
     </div>

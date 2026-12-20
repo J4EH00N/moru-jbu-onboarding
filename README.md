@@ -1,8 +1,37 @@
-# moru | 서비스 소개 페이지
+<p align="center">
+  <img src="docs/moru.svg" width="100%" alt="moru · 중부대학교 공지 챗봇">
+</p>
 
-[소개 페이지 열기](https://moru-onboarding.vercel.app/) · [챗봇 열기](https://moru-jbu.azurewebsites.net/)
+<h1 align="center">모루에 물어보면 무엇이 나올까?</h1>
 
-중부대학교 고양창의캠퍼스 학생에게 공지 챗봇 모루를 소개하는 페이지입니다. 기숙사 신청을 예로 들어 신청 기간, 공지 원문, 담당 부서 연락처를 찾는 과정을 보여 줍니다.
+<p align="center">
+  중부대학교 공지 챗봇 <strong>모루</strong>를 소개하는 페이지입니다.<br>
+  기숙사 신청을 예로 들어 답변과 근거를 확인하는 과정을 보여 줍니다.
+</p>
+
+<p align="center">
+  <a href="https://moru-onboarding.vercel.app/"><strong>소개 페이지 열기</strong></a> ·
+  <a href="https://moru-jbu.azurewebsites.net/">챗봇 열기</a> ·
+  <a href="https://github.com/J4EH00N/moru-jbu">챗봇 코드</a> ·
+  <a href="#로컬에서-실행하기">실행 방법</a>
+</p>
+
+---
+
+## 기숙사 신청 예시
+
+1. **신청 기간**을 열면 신입생, 재학생, 복학생의 신청 시작일을 비교할 수 있어요.
+2. **관련 공지**에서 제목을 누르면 학교 홈페이지에 올라온 원문이 열려요.
+3. **담당 부서**에서 학생생활관 번호를 복사하거나 휴대폰으로 전화할 수 있어요.
+
+## 만든 팀
+
+<p align="center">
+  중부대학교 교내 해커톤 · <strong>이 마을에서는 모두가 해커톤을 함</strong><br><br>
+  <a href="https://github.com/J4EH00N"><img src="https://github.com/J4EH00N.png?size=160" width="72" height="72" alt="J4EH00N"><br>심재훈</a>
+</p>
+
+---
 
 ## 로컬에서 실행하기
 
